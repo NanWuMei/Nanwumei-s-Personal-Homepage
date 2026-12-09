@@ -93,11 +93,6 @@
   .sticker-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
   .sticker-name { font-size: 24px; font-weight: 950; line-height: 1.15; }
   .sticker-role { font-size: 11px; font-weight: 800; writing-mode: vertical-rl; }
-  .mini-note {
-    position: absolute; right: -4px; bottom: 28px; padding: 10px 14px;
-    background: var(--white); border: var(--line); box-shadow: 4px 4px 0 var(--blue);
-    font-size: 12px; font-weight: 900; transform: rotate(-6deg);
-  }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .ticker { overflow: hidden; border-top: var(--line); border-bottom: var(--line); background: var(--blue); color: white; }
@@ -290,7 +285,6 @@
     .hero-visual { min-height: 345px; }
     .orbit { width: 290px; }
     .sticker { width: 230px; }
-    .mini-note { right: 3px; }
     section { padding: 72px 20px; }
     .section-head { align-items: flex-start; margin-bottom: 30px; }
     .project-count { display: none; }
@@ -333,7 +327,7 @@
   <div>
     <div class="eyebrow"><span class="live-dot"></span><span>AI PRODUCT MANAGER · BUILDER</span></div>
     <h1><span>把想法，</span><span>做成<span class="accent">真东西。</span></span></h1>
-    <p class="hero-copy">你好，我是<strong>雷曜先</strong>。从机械课程设计到一周菜谱，从 Agent 架构到手边的 RGB 鼠标——我拆解真实问题，用 AI 把它们做成<strong>能用、能看、能继续迭代</strong>的产品。</p>
+    <p class="hero-copy">你好，我是<strong>雷曜先</strong>。我拆解真实问题，用 AI 把它们做成<strong>能用、能看、能继续迭代</strong>的产品。</p>
     <div class="hero-actions">
       <a class="btn" href="#projects"><span>进入项目实验室</span><span>↓</span></a>
       <a class="text-link" href="#articles"><span>或者，先读我的文章</span></a>
@@ -346,7 +340,6 @@
       <div class="sticker-face"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QUSib0yfboC9UGxRi2ScukitnKd" alt="雷曜先的卡通头像"></div>
       <div class="sticker-bottom"><span class="sticker-name">雷曜先<br>LEI YAOXIAN</span><span class="sticker-role">AIPM · INDIE BUILDER</span></div>
     </div>
-    <div class="mini-note"><span>不只写 PRD，也交付产品。</span></div>
   </div>
 </header>
 
@@ -411,7 +404,7 @@
         <div class="project-body">
           <div class="project-meta"><span>Agent Harness · 技术选型 · 工作流</span></div>
           <h3><span>AI 产品工厂</span></h3>
-          <p>把做产品的方法沉淀成 Skill：补全并冻结 PRD，推导最小 Agent 架构，再拆成三个开发阶段。目标是把个人项目的 0→1 缩短到两三天。</p>
+          <p>把做产品的方法沉淀成 Skill：补全并冻结 PRD，推导最小 Agent 架构，再拆成三个开发阶段。目标是把个人项目的 0→1 缩短到两天。</p>
           <ul class="project-points"><li><span>PRD 冻结</span></li><li><span>组件选型</span></li><li><span>三阶段验收</span></li></ul>
           <div class="project-footer">
             <a class="project-link" href="https://github.com/NanWuMei/ai-factory" target="_blank" rel="noopener"><span>查看项目源码</span><span class="arrow">↗</span></a>
@@ -420,7 +413,7 @@
         </div>
       </article>
 
-      <article class="project-card narrow" data-category="agent" data-product-url="https://nanwumei.github.io/meal-planner/" role="link" tabindex="0" aria-label="打开一周菜品规划助手产品页面">
+      <article class="project-card narrow" data-category="agent" data-product-url="https://nanwumei.github.io/meal-planner/" role="link" tabindex="0" aria-label="打开一周菜品规划助手（demo）产品页面">
         <div class="project-visual visual-meal">
           <span class="project-index">03 / DECISION AGENT</span><span class="project-type">一周菜谱决策</span>
           <div class="meal-board">
@@ -431,9 +424,9 @@
         </div>
         <div class="project-body">
           <div class="project-meta"><span>用户访谈 · RAG · 产品方案</span></div>
-          <h3><span>一周菜品规划助手</span></h3>
+          <h3><span>一周菜品规划助手（demo）</span></h3>
           <p>不做另一个菜谱库，而是每周替你决定「吃什么、买多少」。记住偏好与历史，避开忌口和重复菜，自动汇总采购清单。</p>
-          <ul class="project-points"><li><span>7 天不重样</span></li><li><span>过敏原硬约束</span></li><li><span>预算控制</span></li><li><span>清单聚合</span></li></ul>
+          <ul class="project-points"><li><span>14 天不重样</span></li><li><span>过敏原硬约束</span></li><li><span>预算控制</span></li><li><span>清单聚合</span></li></ul>
           <div class="project-footer">
             <a class="project-link" href="https://github.com/NanWuMei/meal-planner" target="_blank" rel="noopener"><span>查看项目源码</span><span class="arrow">↗</span></a>
             <a class="story-link" href="https://my.feishu.cn/wiki/ZQrGwDJJYieo62kPDdXcEpQInwd" target="_blank" rel="noopener"><span>项目手记 ↗</span></a>
@@ -460,7 +453,7 @@
         </div>
       </article>
 
-      <article class="project-card half" data-category="hardware tool" data-product-url="https://github.com/NanWuMei/Kimi-Code-RGB-Hook-Engine" role="link" tabindex="0" aria-label="打开鼠标 RGB 状态灯产品页面">
+      <article class="project-card half" data-category="hardware" data-product-url="https://github.com/NanWuMei/Kimi-Code-RGB-Hook-Engine" role="link" tabindex="0" aria-label="打开鼠标 RGB 状态灯产品页面">
         <div class="project-visual visual-mouse">
           <span class="project-index">05 / ZERO NEW HARDWARE</span><span class="project-type">Kimi Code + OpenRGB</span>
           <div class="mouse"><span class="scroll"></span></div><div class="mouse-label"><span>连硬件都不做，<br>直接魔改手边的鼠标。</span></div>
