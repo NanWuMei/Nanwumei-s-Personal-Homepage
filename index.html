@@ -220,6 +220,36 @@
   .pencil { position: absolute; right: 10%; bottom: 35px; width: 18px; height: 130px; background: var(--orange); border: var(--line); transform: rotate(35deg); }
   .pencil::before { content: ""; position: absolute; top: -22px; left: -1.5px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 22px solid var(--ink); }
 
+  .project-card.feature { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .project-card.feature.hidden { display: none; }
+  .feature .project-visual { min-height: 342px; border-bottom: none; border-right: var(--line); background: #efe8d8; }
+  .feature .project-visual img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .feature .project-body { justify-content: center; padding: 34px 36px; }
+  .robot-hint { position: absolute; left: 17px; bottom: 15px; z-index: 2; padding: 5px 10px; background: var(--lime); border: 1px solid var(--ink); font-size: 10px; font-weight: 900; transform: rotate(-2deg); }
+  button.project-link { padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); }
+
+  .modal { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 24px; }
+  .modal.is-open { display: grid; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(23, 23, 20, .74); backdrop-filter: blur(4px); }
+  .modal-panel {
+    position: relative; z-index: 1; display: flex; flex-direction: column;
+    width: min(1040px, 100%); max-height: 88vh; overflow: hidden;
+    background: var(--white); border: var(--line); border-radius: 8px; box-shadow: 12px 12px 0 var(--orange);
+  }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 16px 20px; border-bottom: var(--line); }
+  .modal-head h3 { font-size: 18px; letter-spacing: -.3px; }
+  .modal-head p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .modal-close {
+    flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px;
+    cursor: pointer; background: var(--ink); color: var(--white);
+    border: var(--line); border-radius: 50%; font-size: 15px; font-weight: 900; transition: background .2s, color .2s;
+  }
+  .modal-close:hover { background: var(--orange); color: var(--ink); }
+  .modal-media { overflow: auto; background: #e7e3d8; }
+  .modal-media img { display: block; width: 100%; height: auto; }
+  .modal-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 20px; border-top: var(--line); color: var(--muted); font-size: 12px; }
+  .modal-foot a { font-weight: 900; text-underline-offset: 4px; }
+
   .more-card {
     grid-column: span 12; min-height: 150px; padding: 28px 32px;
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -267,6 +297,9 @@
     .orbit { width: 340px; }
     .sticker { width: 270px; }
     .project-card.wide, .project-card.narrow, .project-card.half { grid-column: span 6; }
+    .project-card.feature { grid-template-columns: 1fr; }
+    .feature .project-visual { min-height: 250px; border-right: none; border-bottom: var(--line); }
+    .feature .project-body { padding: 26px; }
     .project-visual, .wide .project-visual { min-height: 225px; }
     .pipeline { gap: 3px; padding: 10px; }
     .pipe-node { width: 58px; height: 58px; font-size: 9px; }
@@ -291,6 +324,14 @@
     h2 { font-size: 40px; letter-spacing: -1.5px; }
     .projects { gap: 18px; }
     .project-card.wide, .project-card.narrow, .project-card.half { grid-column: span 12; }
+    .feature .project-visual { min-height: 215px; }
+    .feature .project-body { padding: 22px 20px; }
+    .robot-hint { left: 13px; bottom: 12px; }
+    .modal { padding: 14px; }
+    .modal-panel { box-shadow: 8px 8px 0 var(--orange); }
+    .modal-head { padding: 13px 15px; }
+    .modal-head h3 { font-size: 15px; }
+    .modal-foot { padding: 10px 15px; font-size: 11px; }
     .project-visual, .wide .project-visual { min-height: 235px; }
     .project-body h3 { font-size: 26px; }
     .more-card { padding: 24px; }
@@ -356,15 +397,16 @@
       <div class="section-title-wrap">
         <div class="section-kicker"><span>SELECTED WORKS / 2025—2026</span></div>
         <h2><span>个人项目实验室</span></h2>
-        <p class="section-desc"><span>点击整张卡片进入真实产品；左下角查看项目源码，右下角阅读项目手记。</span></p>
+        <p class="section-desc"><span>点击整张卡片进入真实产品；机械臂项目点击弹出建模原图。左下角查看项目源码，右下角阅读项目手记。</span></p>
       </div>
-      <div class="project-count"><strong>06</strong><span>个公开项目<br>持续生长中</span></div>
+      <div class="project-count"><strong>07</strong><span>个公开项目<br>持续生长中</span></div>
     </div>
 
     <div class="filters" role="group" aria-label="项目分类筛选">
       <button class="filter active" data-filter="all"><span>全部项目</span></button>
       <button class="filter" data-filter="agent"><span>AI Agent</span></button>
       <button class="filter" data-filter="hardware"><span>AI 硬件</span></button>
+      <button class="filter" data-filter="mechanical"><span>机械设计</span></button>
       <button class="filter" data-filter="tool"><span>创作与工具</span></button>
     </div>
 
@@ -442,7 +484,7 @@
           <div class="lamp-ribs" aria-hidden="true"></div><div class="cost-badge"><span>¥50 → ¥20</span></div>
         </div>
         <div class="project-body">
-          <div class="project-meta"><span>硬件重构 · 机械结构 · 成本控制</span></div>
+          <div class="project-meta"><span>硬件重构 · 成本控制</span></div>
           <h3><span>Vibe Coding 状态灯</span></h3>
           <p>把 Agent 的 Hook 事件接到真实世界：输入、工具调用、任务结束分别亮不同灯。采用二极管替代屏幕并砍掉一半元器件，去除外壳内不必要的材料填充，改用更经济的肋板结构，使成本从 50 元降到 20 元。</p>
           <ul class="project-points"><li><span>ESP32-C3</span></li><li><span>嘉立创 EDA</span></li><li><span>SolidWorks</span></li><li><span>3D 打印</span></li></ul>
@@ -483,6 +525,24 @@
           <div class="project-footer">
             <a class="project-link" href="https://github.com/NanWuMei/wechat-writer-skill" target="_blank" rel="noopener"><span>查看项目源码</span><span class="arrow">↗</span></a>
             <a class="story-link" href="https://my.feishu.cn/wiki/ZC26wEcFli9HhtkxKC9cZnGinYg" target="_blank" rel="noopener"><span>项目手记 ↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card feature" data-category="mechanical" data-modal="robot-arm" role="button" tabindex="0" aria-label="查看四轴机械臂建模大图">
+        <div class="project-visual visual-robot">
+          <span class="project-index">07 / MECHANICAL</span><span class="project-type">SolidWorks 建模</span>
+          <img src="assets/robot-arm-hero.jpg" alt="四轴机械臂 SolidWorks 装配体渲染图">
+          <span class="robot-hint">点击看建模原图</span>
+        </div>
+        <div class="project-body">
+          <div class="project-meta"><span>结构设计 · 外壳包覆</span></div>
+          <h3><span>四轴机械臂</span></h3>
+          <p>市面方案的四根连杆都裸露在外，我把连杆做大直接当外壳，再用凹槽减料、弧形过渡保证强度——好看，也更省料。目前完成三维建模，下一步接 ESP32 与摄像头，让它听得懂人话。</p>
+          <ul class="project-points"><li><span>SolidWorks</span></li><li><span>包覆式外壳</span></li><li><span>平行连杆</span></li><li><span>两指夹爪</span></li></ul>
+          <div class="project-footer">
+            <button class="project-link" type="button" data-modal-open="robot-arm"><span>查看项目文件</span><span class="arrow">↗</span></button>
+            <a class="story-link" href="https://my.feishu.cn/wiki/HdFdwXsCCigBCgkrhrgcnSP4nOb" target="_blank" rel="noopener"><span>项目手记 ↗</span></a>
           </div>
         </div>
       </article>
@@ -529,6 +589,21 @@
 
 <footer><span>© 2026 雷曜先 · 保持好奇，持续构建。</span><a class="back-top" href="#home"><span>回到顶部 ↑</span></a></footer>
 
+<div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="mediaModalTitle"><span>四轴机械臂 · SolidWorks 装配体</span></h3>
+        <p><span>固定底座 + 大臂 / 小臂曲柄机构 + 末端两指夹爪</span></p>
+      </div>
+      <button class="modal-close" type="button" data-modal-close aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="modal-media"><img src="assets/robot-arm-solidworks.jpg" alt="四轴机械臂在 SolidWorks 中的装配体截图"></div>
+    <div class="modal-foot"><span>建模阶段完成，尚未打印与采购标准件落地。</span><a href="https://my.feishu.cn/wiki/HdFdwXsCCigBCgkrhrgcnSP4nOb" target="_blank" rel="noopener"><span>读项目手记 ↗</span></a></div>
+  </div>
+</div>
+
 <script>
   const filterButtons = document.querySelectorAll('.filter');
   const projectCards = document.querySelectorAll('.project-card');
@@ -555,6 +630,53 @@
         openProduct();
       }
     });
+  });
+
+  // 建模原图弹窗：点卡片或用「查看项目文件」按钮都能打开
+  const mediaModal = document.getElementById('mediaModal');
+  const modalCloseBtn = mediaModal.querySelector('.modal-close');
+  let lastFocused = null;
+
+  function openMediaModal(trigger) {
+    if (mediaModal.classList.contains('is-open')) return;
+    lastFocused = trigger || document.activeElement;
+    mediaModal.classList.add('is-open');
+    mediaModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modalCloseBtn.focus();
+  }
+
+  function closeMediaModal() {
+    if (!mediaModal.classList.contains('is-open')) return;
+    mediaModal.classList.remove('is-open');
+    mediaModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  document.querySelectorAll('[data-modal-open]').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      openMediaModal(button);
+    });
+  });
+
+  document.querySelectorAll('[data-modal]').forEach(card => {
+    card.addEventListener('click', event => {
+      if (event.target.closest('a[href]')) return;
+      openMediaModal(card);
+    });
+    card.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a, button')) {
+        event.preventDefault();
+        openMediaModal(card);
+      }
+    });
+  });
+
+  mediaModal.querySelectorAll('[data-modal-close]').forEach(node => node.addEventListener('click', closeMediaModal));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMediaModal();
   });
 </script>
 </body>
